@@ -1,0 +1,59 @@
+{
+  "centerOnLaunch": true,
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "launchMode": "default",
+  "useAcrylicInTabRow": true,
+  "theme": "Lunar Graphite",
+  "profiles": {
+    "defaults": {
+      "colorScheme": "Lunar Graphite",
+      "useAcrylic": true,
+      "opacity": 78,
+      "padding": "8, 6, 8, 6"
+    }
+  },
+  "schemes": [
+    {
+      "name": "Lunar Graphite",
+      "background": "#1A1C22",
+      "foreground": "#D5D8E2",
+      "cursorColor": "#B9C1D8",
+      "selectionBackground": "#393D48",
+      "black": "#30343D",
+      "red": "#C47B80",
+      "green": "#8FAF9A",
+      "yellow": "#C0AB85",
+      "blue": "#959DB8",
+      "purple": "#A79CB9",
+      "cyan": "#8FADB4",
+      "white": "#D5D8E2",
+      "brightBlack": "#737986",
+      "brightRed": "#DD969A",
+      "brightGreen": "#A9C2AF",
+      "brightYellow": "#D6C3A0",
+      "brightBlue": "#B9C1D8",
+      "brightPurple": "#C2B5D2",
+      "brightCyan": "#AAC5CB",
+      "brightWhite": "#EAECF2"
+    }
+  ],
+  "themes": [
+    {
+      "name": "Lunar Graphite",
+      "tab": {
+        "iconStyle": "default",
+        "background": "#252831",
+        "unfocusedBackground": "#1A1C22"
+      },
+      "tabRow": {
+        "unfocusedBackground": "#111216",
+        "background": "#111216"
+      },
+      "window": {
+        "applicationTheme": "dark",
+        "useMica": false
+      }
+    }
+  ]
+}

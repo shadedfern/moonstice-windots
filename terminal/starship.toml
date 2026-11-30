@@ -1,0 +1,41 @@
+add_newline = false
+
+format = """
+$username $directory $git_branch $fill $cmd_duration $memory_usage $hostname
+$character"""
+
+[username]
+show_always = true
+format = "[](fg:#30343D)[  $user](bg:#30343D fg:#A0A5B3 bold)[](fg:#30343D)"
+
+[directory]
+truncation_length = 0
+format = "[](fg:#30343D)[  $path](bg:#30343D fg:#B9C1D8 bold)[](fg:#30343D)"
+
+[git_branch]
+symbol = "󰘬"
+truncation_length = 12
+truncation_symbol = ""
+format = "[](fg:#30343D)[$symbol $branch(:$remote_branch)](bg:#30343D fg:#959DB8 bold)[](fg:#30343D)"
+
+[memory_usage]
+disabled = false
+threshold = -1
+format = "[](fg:#30343D)[󰍛 $ram_pct](bg:#30343D fg:#C0AB85 bold)[](fg:#30343D)"
+
+[cmd_duration]
+min_time = 1000
+show_milliseconds = false
+format = "[](fg:#30343D)[󰔟 $duration](bg:#30343D fg:#B9C1D8 bold)[](fg:#30343D)"
+
+[hostname]
+ssh_only = false
+format = "[](fg:#30343D)[󰌽 $hostname](bg:#30343D fg:#959DB8)[](fg:#30343D)"
+
+[fill]
+symbol = " "
+
+[character]
+format = "$symbol "
+success_symbol = "[❯](fg:#B9C1D8 bold)"
+error_symbol = "[❯](fg:#C47B80 bold)"
