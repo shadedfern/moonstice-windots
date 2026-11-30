@@ -1,0 +1,305 @@
+:root {
+    --lunar-crust: #111216;
+    --lunar-mantle: #1A1C22;
+    --lunar-base: #252831;
+    --lunar-surface: #30343D;
+    --lunar-border: #363943;
+    --lunar-accent: #959DB8;
+    --lunar-silver: #B9C1D8;
+    --lunar-text: #D5D8E2;
+    --lunar-subtext: #A0A5B3;
+    --lunar-muted: #737986;
+}
+
+* {
+    font-family: "Segoe UI";
+    font-size: 12px;
+    color: var(--lunar-text);
+    padding: 0;
+    margin: 0;
+}
+
+.yasb-bar {
+    background-color: rgba(26, 28, 34, 0.84);
+    border: 1px solid var(--lunar-border);
+    border-radius: 6px;
+    padding: 0 4px;
+}
+.yasb-bar .container-left, .yasb-bar .container-right {
+    min-width: 332px;
+    max-width: 332px;
+}
+.yasb-bar .widget { padding: 0 2px; }
+.yasb-bar .widget-container { border-radius: 4px; }
+.yasb-bar .widget-container:hover { background-color: var(--lunar-base); }
+.yasb-bar .label { font-size: 12px; padding: 0 2px; }
+.yasb-bar .icon {
+    font-family: "JetBrainsMono NFP";
+    font-size: 13px;
+    color: var(--lunar-silver);
+}
+.yasb-bar .active-window-widget { margin-right: 6px; }
+.yasb-bar .active-window-widget .label { max-width: 120px; }
+.yasb-bar .system-metrics .label { color: var(--lunar-subtext); }
+.yasb-bar .system-metrics .icon { margin-right: 2px; }
+.yasb-bar .clock-wing { min-width: 48px; max-width: 48px; padding: 0; }
+.yasb-bar .clock-widget .label { font-weight: 600; padding: 0 5px; }
+.yasb-bar .audio-visualizer-widget { padding: 0 3px; }
+.yasb-bar .audio-visualizer-widget .widget-container:hover { background: transparent; }
+.audio-visualizer-widget .audio-visualizer-canvas { qproperty-fillbrush: var(--lunar-accent); }
+.yasb-bar .media-widget { margin-right: 5px; }
+.yasb-bar .media-widget .label { color: var(--lunar-subtext); }
+.yasb-bar .media-widget .btn {
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    color: var(--lunar-silver);
+    min-width: 14px;
+    min-height: 16px;
+    border-radius: 4px;
+}
+.yasb-bar .media-widget .btn:hover { background-color: var(--lunar-surface); }
+.yasb-bar .media-widget .btn.disabled { color: var(--lunar-muted); }
+.yasb-bar .container-right .icon,
+.yasb-bar .container-right .label { min-height: 18px; }
+.yasb-bar .volume-widget .icon { min-width: 13px; margin-right: 1px; }
+.yasb-bar .control-center-widget .widget-container,
+.yasb-bar .control-center-widget .widget-container:hover {
+    background: transparent;
+    border: none;
+}
+.yasb-bar .control-center-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 13px;
+    min-width: 16px;
+    padding: 0 2px;
+}
+.yasb-bar .control-center-widget .widget-container:hover .icon { color: var(--lunar-text); }
+.yasb-bar .systray .widget-container,
+.yasb-bar .systray .widget-container:hover,
+.yasb-bar .systray .pinned-container,
+.yasb-bar .systray .pinned-container .button,
+.yasb-bar .systray .pinned-container .button:hover,
+.yasb-bar .systray .unpinned-visibility-btn,
+.yasb-bar .systray .unpinned-visibility-btn:hover {
+    background: transparent;
+    border: none;
+}
+.yasb-bar .systray .unpinned-visibility-btn {
+    font-family: "JetBrainsMono NFP";
+    color: var(--lunar-silver);
+    min-height: 18px;
+    padding: 0 2px;
+}
+
+.clock-popup, .media-menu, .cpu-popup, .memory-popup,
+.disk-group, .audio-menu,
+.systray-popup, .context-menu, .active-alarm-window {
+    background-color: var(--lunar-mantle);
+    border: 1px solid var(--lunar-border);
+    border-radius: 10px;
+}
+.context-menu { padding: 4px; }
+.context-menu::item, .context-menu .menu-checkbox,
+.audio-menu .device {
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+.context-menu::item:selected,
+.context-menu .menu-checkbox:hover, .audio-menu .device:hover { background-color: var(--lunar-surface); }
+.audio-menu .device.selected {
+    background-color: var(--lunar-base);
+    color: var(--lunar-silver);
+}
+.context-menu::item:disabled { color: var(--lunar-muted); }
+.context-menu::separator {
+    height: 1px;
+    background-color: var(--lunar-border);
+    margin: 3px 6px;
+}
+.tooltip {
+    background-color: var(--lunar-base);
+    border: 1px solid var(--lunar-border);
+    border-radius: 5px;
+    padding: 4px 7px;
+}
+.cpu-popup, .memory-popup, .disk-group, .audio-menu, .systray-popup { padding: 6px; }
+.audio-menu { min-width: 280px; }
+.audio-menu .toggle-apps {
+    font-family: "JetBrainsMono NFP";
+    border-radius: 5px;
+    min-width: 24px;
+    min-height: 24px;
+}
+.audio-menu .toggle-apps:hover { background-color: var(--lunar-surface); }
+.audio-menu .apps-container { background-color: var(--lunar-base); border-radius: 7px; padding: 6px; }
+.audio-menu .app-icon-container { min-width: 24px; min-height: 24px; margin-right: 5px; }
+.audio-menu .app-icon-container:hover, .systray-popup .button:hover { background-color: var(--lunar-surface); }
+.systray-popup .button { padding: 4px; border-radius: 5px; }
+.clock-popup.calendar { padding: 8px; }
+.clock-popup.calendar .day-label, .clock-popup.calendar .month-label,
+.clock-popup.calendar .year-label, .clock-popup.calendar .date-label { min-width: 84px; }
+.clock-popup.calendar .day-label { font-weight: 600; }
+.clock-popup.calendar .month-label, .clock-popup.calendar .year-label { color: var(--lunar-subtext); }
+.clock-popup.calendar .date-label { font-size: 42px; font-weight: 600; color: var(--lunar-silver); }
+.clock-popup.calendar .week-label { color: var(--lunar-subtext); }
+.clock-popup.calendar .calendar-table, .clock-popup.calendar .calendar-table::item {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+.clock-popup.calendar .calendar-table::item:selected {
+    background-color: var(--lunar-silver);
+    color: var(--lunar-crust);
+    border-radius: 4px;
+    font-weight: 600;
+}
+.clock-popup .clock-popup-container, .clock-popup .clock-popup-footer { padding: 8px; }
+.clock-popup .clock-popup-footer { border-top: 1px solid var(--lunar-border); }
+.clock-popup .button, .active-alarm-window .button {
+    background-color: var(--lunar-base);
+    border: 1px solid var(--lunar-border);
+    border-radius: 5px;
+    padding: 4px 7px;
+}
+.clock-popup .button:hover, .active-alarm-window .button:hover { background-color: var(--lunar-surface); }
+
+.media-menu { min-width: 350px; }
+.media-menu .title, .media-menu .artist { margin-left: 7px; }
+.media-menu .title { font-size: 13px; font-weight: 600; }
+.media-menu .artist, .media-menu .playback-time, .media-menu .no-media { color: var(--lunar-subtext); }
+.media-menu .source {
+    color: var(--lunar-silver);
+    background-color: var(--lunar-base);
+    border-radius: 4px;
+    padding: 2px 5px;
+}
+.media-menu .btn {
+    font-family: "JetBrainsMono NFP";
+    font-size: 14px;
+    min-width: 32px;
+    min-height: 32px;
+    margin: 2px;
+    border-radius: 16px;
+    background-color: var(--lunar-surface);
+    color: var(--lunar-text);
+}
+.media-menu .btn.play { background-color: var(--lunar-silver); color: var(--lunar-crust); }
+.media-menu .btn:hover { background-color: var(--lunar-border); }
+.media-menu .btn.play:hover { background-color: var(--lunar-text); }
+.media-menu .btn.disabled, .media-menu .btn.disabled:hover { color: var(--lunar-muted); background-color: transparent; }
+
+.control-center-menu {
+    min-width: 364px;
+    background-color: var(--lunar-mantle);
+    border: 1px solid var(--lunar-border);
+    border-radius: 10px;
+}
+.control-center-menu .section { padding: 6px 10px; }
+.control-center-menu .section.system-controls { padding: 8px 13px 3px; }
+.control-center-menu .section .button,
+.control-center-menu .power .mode-name,
+.control-center-menu .source-selector {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+.control-center-menu .section .button:hover,
+.control-center-menu .power .mode-name:hover,
+.control-center-menu .source-selector:hover { background-color: var(--lunar-surface); }
+.control-center-menu .system-controls .button,
+.control-center-menu .media .button {
+    min-width: 26px;
+    min-height: 26px;
+}
+.control-center-menu .system-controls .button.profile-image {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 13px;
+}
+.control-center-menu .system-controls .button,
+.control-center-menu .quick-actions .icon,
+.control-center-menu .sliders .icon,
+.control-center-menu .source-selector,
+.control-center-menu .power .icon,
+.control-center-menu .media .button {
+    font-family: "Segoe Fluent Icons";
+    font-size: 13px;
+    color: var(--lunar-silver);
+}
+.control-center-menu .quick-actions .button {
+    min-height: 44px;
+    margin: 3px;
+    padding: 0 6px;
+    background-color: var(--lunar-base);
+}
+.control-center-menu .quick-actions .icon { min-height: 20px; }
+.control-center-menu .quick-actions .title { font-size: 11px; padding-bottom: 4px; }
+.control-center-menu .quick-actions .button.active {
+    background-color: #343C50;
+    border-color: #53617F;
+}
+.control-center-menu .quick-actions .button.active:hover { background-color: #404B64; }
+.control-center-menu .quick-actions .button.active .title { color: #E1E7F5; }
+.control-center-menu .quick-actions .button.disabled,
+.control-center-menu .quick-actions .button.disabled:hover { background-color: var(--lunar-base); }
+.control-center-menu .quick-actions .button.disabled .icon,
+.control-center-menu .quick-actions .button.disabled .title { color: var(--lunar-muted); }
+.control-center-menu .section.sliders {
+    border-top: 1px solid var(--lunar-border);
+    border-bottom: 1px solid var(--lunar-border);
+    padding: 5px 13px;
+}
+.control-center-menu .sliders .slider { min-height: 25px; }
+.control-center-menu .sliders .slider .icon { min-width: 22px; max-width: 22px; }
+.control-center-menu .sliders .slider .value {
+    min-width: 38px;
+    max-width: 38px;
+    padding: 0 4px 0 0;
+    color: var(--lunar-subtext);
+}
+.control-center-menu .sliders .source-selector {
+    min-width: 22px;
+    max-width: 22px;
+    min-height: 20px;
+}
+.control-center-menu .sliders .slider-control { margin: 0 5px 0 0; }
+.control-center-menu .sliders .slider.disabled .icon,
+.control-center-menu .sliders .slider.disabled .value { color: var(--lunar-muted); }
+.control-center-menu .section.power { padding: 6px 10px 8px; }
+.control-center-menu .power .button, .control-center-menu .power .mode-name {
+    min-height: 31px;
+    margin: 2px 3px 1px;
+    padding: 4px 7px;
+    background-color: var(--lunar-base);
+}
+.control-center-menu .power .title { font-size: 11px; font-weight: 600; }
+.control-center-menu .power .subtext { font-size: 11px; color: var(--lunar-subtext); }
+.control-center-menu .power .icon { margin-left: 5px; }
+.control-center-menu .power .mode-name.disabled:hover { background-color: var(--lunar-base); }
+.control-center-menu .power .mode-name.disabled .title,
+.control-center-menu .power .mode-name.disabled .subtext,
+.control-center-menu .power .mode-name.disabled .icon,
+.control-center-menu .media .button.disabled { color: var(--lunar-muted); }
+.control-center-menu .section.media { border-top: 1px solid var(--lunar-border); padding: 6px 13px; }
+.control-center-menu .media .track-info { margin-left: 7px; }
+.control-center-menu .media .button { border-radius: 14px; background-color: var(--lunar-base); }
+.control-center-menu .media .button:hover { background-color: var(--lunar-surface); }
+.control-center-menu .media .subtext { color: var(--lunar-subtext); }
+.media-menu .progress-slider::groove:horizontal, .audio-menu QSlider::groove:horizontal,
+.control-center-menu QSlider::groove:horizontal {
+    height: 4px;
+    background: var(--lunar-surface);
+    border-radius: 2px;
+}
+.media-menu .progress-slider::sub-page:horizontal, .audio-menu QSlider::sub-page:horizontal,
+.control-center-menu QSlider::sub-page:horizontal {
+    background: var(--lunar-accent);
+    border-radius: 2px;
+}
+.media-menu .progress-slider::handle:horizontal, .audio-menu QSlider::handle:horizontal,
+.control-center-menu QSlider::handle:horizontal {
+    width: 10px;
+    margin: -3px 0;
+    background: var(--lunar-silver);
+    border-radius: 5px;
+}

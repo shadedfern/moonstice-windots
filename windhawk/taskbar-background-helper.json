@@ -1,0 +1,17 @@
+{
+  "backgroundStyle": "blur",
+  "color.accentColor": 1,
+  "color.blue": 48,
+  "color.green": 32,
+  "color.red": 30,
+  "color.transparency": 0,
+  "excludedPrograms[0]": "",
+  "onlyWhenMaximized": 1,
+  "styleForDarkMode.backgroundStyle": "blur",
+  "styleForDarkMode.color.accentColor": 1,
+  "styleForDarkMode.color.blue": 39,
+  "styleForDarkMode.color.green": 127,
+  "styleForDarkMode.color.red": 255,
+  "styleForDarkMode.color.transparency": 128,
+  "styleForDarkMode.use": 0
+}

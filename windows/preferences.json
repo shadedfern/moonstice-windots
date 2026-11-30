@@ -1,0 +1,10 @@
+{
+  "windowsVersion": "26H2",
+  "windowsBuild": "26300.9974",
+  "appsUseLightTheme": false,
+  "systemUsesLightTheme": false,
+  "transparencyEffects": true,
+  "explorerCompactView": true,
+  "explorerShowFileExtensions": true,
+  "explorerShowHiddenItems": true
+}

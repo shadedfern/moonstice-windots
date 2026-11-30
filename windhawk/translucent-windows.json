@@ -1,0 +1,18 @@
+{
+  "BackgroundEffects.AccentBlurBehind": "FF252831",
+  "BackgroundEffects.type": "acrylicsystem",
+  "FlyoutsEffects": 1,
+  "RenderingMod.AccentColorControls": 0,
+  "RenderingMod.SysColors": 1,
+  "RenderingMod.ThemeBackground": 1,
+  "RuledPrograms[0].BackgroundEffects.AccentBlurBehind": "3A232323",
+  "RuledPrograms[0].BackgroundEffects.type": "none",
+  "RuledPrograms[0].RenderingMod.AccentColorControls": 0,
+  "RuledPrograms[0].RenderingMod.ThemeBackground": 0,
+  "RuledPrograms[0].target": "Notepad.exe",
+  "RuledPrograms[1].BackgroundEffects.AccentBlurBehind": "3A232323",
+  "RuledPrograms[1].BackgroundEffects.type": "none",
+  "RuledPrograms[1].RenderingMod.AccentColorControls": 0,
+  "RuledPrograms[1].RenderingMod.ThemeBackground": 0,
+  "RuledPrograms[1].target": "explorer.exe"
+}
