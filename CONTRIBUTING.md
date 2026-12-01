@@ -1,5 +1,9 @@
 # Contributing to Moonstice
 
+## Working with coding agents
+
+In Codex, open the repository and invoke `$moonstice-contributor` for component-specific guidance. In other agents, start with [AGENTS.md](AGENTS.md). Use the same review and verification standards for agent-assisted changes.
+
 ## Issues
 
 Search existing issues before opening one. For a bug, include the Windows build, the affected component and version, steps to reproduce, and the expected and actual behavior. Attach relevant screenshots for visual issues. Remove usernames, local paths, private files, and unrelated notifications from screenshots or logs before sharing them.
