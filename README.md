@@ -75,6 +75,25 @@ Open a new PowerShell tab. The prompt uses the JetBrainsMono Nerd Font included 
 
 To reproduce the system information shown in the Terminal screenshot, install [Winfetch](https://github.com/lptstr/winfetch). Back up any existing Winfetch config, then copy [winfetch.ps1](terminal/winfetch.ps1) to `%USERPROFILE%\.config\winfetch\config.ps1`. Run `winfetch` in a PowerShell tab.
 
+### Optional keyboard shortcuts
+
+Install [whkd](https://github.com/LGUG2Z/whkd) 0.2.10 or later. These bindings replace the standard Windows shortcuts for the same key combinations while the listener is running.
+
+| Shortcut | Action |
+| --- | --- |
+| `Win+D` | Toggle the active window between maximized and restored |
+| `Win+Q` | Ask the active window to close, like `Alt+F4` |
+| `Win+W` | Open Microsoft Edge |
+| `Win+Enter` | Open a new Windows Terminal window |
+
+Copy [whkdrc](hotkeys/whkdrc) and [window-action.ps1](hotkeys/window-action.ps1) to `%USERPROFILE%\.config\moonstice-hotkeys`. Back up any files already there. In PowerShell, start the listener:
+
+```powershell
+whkd --config (Join-Path $env:USERPROFILE '.config\moonstice-hotkeys\whkdrc')
+```
+
+If you already use whkd, merge the four bindings into your existing `whkdrc` instead of starting another listener. The included command syntax expects `.shell cmd`. Stop the separate listener with `Ctrl+C` in the session that started it to restore the usual shortcuts.
+
 ## Restore previous settings
 
 - **YASB** — copy the original files back from the dated `moonstice-backup-*` directory and reload YASB. If this was a clean setup, exit YASB and remove the three installed files.

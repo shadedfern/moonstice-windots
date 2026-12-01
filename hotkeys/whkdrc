@@ -1,0 +1,5 @@
+.shell cmd
+win + d : powershell.exe -NoProfile -NonInteractive -File "%USERPROFILE%\.config\moonstice-hotkeys\window-action.ps1" -Action ToggleMaximize
+win + q : powershell.exe -NoProfile -NonInteractive -File "%USERPROFILE%\.config\moonstice-hotkeys\window-action.ps1" -Action Close
+win + w : start "" msedge.exe
+win + return : start "" wt.exe -w new

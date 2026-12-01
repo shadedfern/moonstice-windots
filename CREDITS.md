@@ -20,6 +20,7 @@ Moonstice combines the Lunar Graphite palette, desktop configuration, and instal
 - [YASB](https://github.com/amnweb/yasb) by amnweb and the YASB contributors.
 - [Windhawk](https://github.com/ramensoftware/windhawk) by Ramen Software. The mod settings in this repository reference mods by [m417z](https://github.com/m417z) and [Translucent Windows by Undisputed00x](https://windhawk.net/mods/translucent-windows). See the [mod manifest](windhawk/mods.json) for the full list and version of each mod.
 - [Windows Terminal](https://github.com/microsoft/terminal), [PowerShell](https://github.com/PowerShell/PowerShell), and [Segoe Fluent Icons](https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-fluent-icons-font) by Microsoft and their respective contributors.
+- [whkd](https://github.com/LGUG2Z/whkd) by LGUG2Z and contributors.
 - [Starship](https://github.com/starship/starship) and its contributors.
 - [Winfetch](https://github.com/lptstr/winfetch) by lptstr and the Winfetch contributors.
 - [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by JetBrains and the [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) project for the patched font families.
