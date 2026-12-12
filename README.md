@@ -56,22 +56,34 @@ The File Explorer Styler and Taskbar Background Helper settings are included bec
 
 Install [Windows Terminal](https://github.com/microsoft/terminal), [PowerShell 7](https://github.com/PowerShell/PowerShell), and the regular **JetBrainsMono Nerd Font** family from the same font download used for YASB. The terminal reference profile uses that family. The bar uses **JetBrainsMono NFP**.
 
-- To keep your existing profiles, open **Settings → Open JSON file** and merge [appearance.json](terminal/appearance.json). Merge `profiles.defaults` by key and add the `Lunar Graphite` entries to your existing `schemes` and `themes` arrays. Keep any unrelated profiles and entries. In the **Appearance** settings of your PowerShell profile, select **JetBrainsMono Nerd Font**. If the profile overrides the color scheme or opacity, select **Lunar Graphite** and enable Acrylic at 78%.
+- To keep your existing profiles, open **Settings → Open JSON file** and merge [appearance.json](terminal/appearance.json). Merge entries in `profiles.list` by `guid`, and the Lunar Graphite entries in `schemes` and `themes` by name. Apply the top-level theme and tab settings for the reference window appearance.
+- When upgrading from the previous preset, remove its `colorScheme`, `useAcrylic`, `opacity`, and `padding` entries from `profiles.defaults` after merging the profile entries.
 - For the complete reference setup, back up your Terminal settings and use [settings.json](terminal/settings.json). This also carries the reference profiles, default profile, and keybindings.
 
-The default appearance uses the Lunar Graphite scheme, Acrylic enabled, and 78% opacity.
+The regular PowerShell profiles use Lunar Graphite with acrylic at 78% opacity. For administrative work, choose **PowerShell (Admin)** from the Terminal dropdown. It starts PowerShell 7 with elevation, the Campbell scheme, and an opaque background. Elevating the regular profile directly keeps that profile's Terminal appearance. The window frame and tab row use the application theme in both cases.
 
 #### Starship prompt
 
-Install [Starship](https://starship.rs/). Create `%USERPROFILE%\.config` if needed and copy [starship.toml](terminal/starship.toml) there. Back up any existing config first. If you already set `STARSHIP_CONFIG`, copy to the location it points to instead. From your PowerShell 7 tab in Windows Terminal, create `$PROFILE` if it does not exist and add the following once:
+Install [Starship](https://starship.rs/) and make sure `starship.exe` is on your `PATH`. Back up your existing configuration and copy [starship.toml](terminal/starship.toml) to `%USERPROFILE%\.config\starship.toml`, creating the directory if needed. If `STARSHIP_CONFIG` is set, use its path instead.
+
+Open a regular PowerShell 7 tab and edit `$PROFILE`, creating the file if needed. Replace any previous Starship initializer with this block. For Windows PowerShell 5.1, repeat in its own tab and profile.
 
 ```powershell
-if ($env:TERM -ne 'dumb' -and (Get-Command starship -ErrorAction SilentlyContinue)) {
-    Invoke-Expression (& starship init powershell)
+$moonsticePrincipal = [Security.Principal.WindowsPrincipal]::new(
+    [Security.Principal.WindowsIdentity]::GetCurrent()
+)
+if ($env:TERM -ne 'dumb' -and -not $moonsticePrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    $starship = Get-Command starship.exe -CommandType Application -ErrorAction SilentlyContinue
+    if ($starship) {
+        $init = & $starship.Source init powershell
+        if ($LASTEXITCODE -eq 0 -and $init) {
+            Invoke-Expression ($init -join [Environment]::NewLine)
+        }
+    }
 }
 ```
 
-Open a new PowerShell tab. The prompt uses the JetBrainsMono Nerd Font included in the terminal setup instructions.
+Open a new PowerShell tab to load Starship. Elevated shells skip this block and continue with the rest of the profile.
 
 #### Optional Winfetch
 

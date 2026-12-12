@@ -6,12 +6,37 @@
   "useAcrylicInTabRow": true,
   "theme": "Lunar Graphite",
   "profiles": {
-    "defaults": {
-      "colorScheme": "Lunar Graphite",
-      "useAcrylic": true,
-      "opacity": 78,
-      "padding": "8, 6, 8, 6"
-    }
+    "list": [
+      {
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "name": "Windows PowerShell",
+        "colorScheme": "Lunar Graphite",
+        "useAcrylic": true,
+        "opacity": 78,
+        "padding": "8, 6, 8, 6"
+      },
+      {
+        "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+        "name": "PowerShell",
+        "source": "Windows.Terminal.PowershellCore",
+        "font": {
+          "face": "JetBrainsMono Nerd Font"
+        },
+        "colorScheme": "Lunar Graphite",
+        "useAcrylic": true,
+        "opacity": 78,
+        "padding": "8, 6, 8, 6"
+      },
+      {
+        "name": "PowerShell (Admin)",
+        "guid": "{bf1de7ce-15fd-4c64-b119-87a22a7059a0}",
+        "commandline": "pwsh.exe",
+        "elevate": true,
+        "colorScheme": "Campbell",
+        "useAcrylic": false,
+        "opacity": 100
+      }
+    ]
   },
   "schemes": [
     {
