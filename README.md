@@ -12,7 +12,9 @@ The reference setup uses Windows 11 26H2, YASB 2.0.9, Windhawk 1.7.3, Windows Te
 ![Moonstice desktop with the YASB bar and FrostyGlass dock](screenshots/desktop.png)
 
 <details>
-<summary>Calendar, Windows Terminal, and Windows Search</summary>
+<summary>YASB Control Center, Calendar, Windows Terminal, and Windows Search</summary>
+
+![YASB Control Center with quick actions, sliders, and power settings](screenshots/control-center.png)
 
 ![YASB calendar popup](screenshots/calendar.png)
 
@@ -102,7 +104,7 @@ If you already use whkd, merge the four bindings into your existing `whkdrc` ins
 
 ## Wallpaper
 
-Set the reference [moonscape.png](wallpaper/moonscape.png) in **Settings → Personalization → Background**. The image is included for this local setup. Its original source and redistribution terms are unverified.
+Set the reference [Moonlight.jpg](wallpaper/Moonlight.jpg) in **Settings → Personalization → Background**. The image is included for this local setup. Its original source and redistribution terms are unverified.
 
 ## Contributing
 
