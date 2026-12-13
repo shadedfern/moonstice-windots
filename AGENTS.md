@@ -6,7 +6,7 @@ Treat the checkout as the source for repository changes. The reference desktop i
 
 ## Find the affected component
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the matching installation section in [README.md](README.md). Check the worktree status and inspect the relevant files before editing.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the matching section in [DESKTOP.md](DESKTOP.md). Check the worktree status and inspect the relevant files before editing.
 
 | Task | Where to work |
 | --- | --- |
@@ -31,6 +31,8 @@ Summarize what changed, how it was checked, and which live or visual checks rema
 Keep Windows theme files in `apps/` separate from profiles and plugin settings. Match the ANSI colors in `terminal/appearance.json` and the UI accents in `yasb/styles.css`. Follow [the build instructions](apps/README.md#verification) for packaged changes. Run `py -3 apps/check.py` and update both app guides. Check [credits and licenses](CREDITS.md#application-themes) before reusing a theme. Test the affected app with and without the theme and report the host OS.
 
 ## Setup and releases
+
+Follow [maintenance](ops/README.md) and [release verification](ops/security-and-releases.md). Keep the English and Russian project, desktop, CLI and operations guides paired.
 
 Read [the installer contract](installer/README.md). Work from a feature branch based on main. Keep AGENTS.md authoritative and the other agent entry points short. Never run installation experiments against a real home. Use disposable fixtures, exercise install twice, upgrade, concurrent changes, cancellation and rollback. Use the same transaction code in both projects. Check platform paths separately.
 

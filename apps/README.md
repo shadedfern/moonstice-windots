@@ -1,6 +1,8 @@
 # Lunar Graphite for Windows 11
 
-[Moonstice desktop](../README.md) · [Русский](README.ru.md) · [Sources and licenses](../CREDITS.md#application-themes)
+[Moonstice desktop](../DESKTOP.md) · [Русский](README.ru.md) · [Setup](../installer/README.md) · [Sources and licenses](../CREDITS.md#application-themes)
+
+If you used Setup, skip any file copies it already completed. Look for staged packages and snippets under `%USERPROFILE%\Moonstice\Imports`.
 
 Install any theme independently. Download the repository ZIP and extract it first, or save individual files with **Download raw file**. Keep the XPI, VSIX and Telegram packages intact. Back up files with matching names and note your current theme. These presets need no Windhawk rules, administrator privileges or account exports.
 

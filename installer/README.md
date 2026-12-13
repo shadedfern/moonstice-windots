@@ -1,41 +1,68 @@
-# Setup
+# Moonstice Setup
 
-[Desktop guide](../README.md) · [Русский](../README.ru.md) · [Applications](../apps/README.md)
+[Русский](README.ru.md) · [Moonstice](../README.md) · [Apps](../apps/README.md) · [Desktop](../DESKTOP.md) · [Maintenance](../ops/README.md)
 
-Extract the complete release ZIP for your platform. The desktop and apps archives contain separate catalogs. Run the launcher from the extracted directory. Linux uses `sh setup.sh`. On Windows, double-click `Setup.cmd` or run `.\Setup.ps1`. Each bundle includes x64 and ARM64 executables. Use your regular account. Close the affected applications first.
+## Launch
 
-## Workflow
+Open PowerShell in the extracted ZIP and run `.\Setup.cmd`, or double-click it to open the wizard. In a source checkout use `.\Setup.ps1` with Go 1.25+. If your PowerShell policy blocks scripts, use the packaged Setup.cmd.
 
-With no arguments, choose an action and enter component names separated by spaces. Review every destination before confirming. Press Enter at the confirmation prompt to cancel. A release binary looks for assets beside its parent directory. Keep the bundle together.
+Press Enter at the action prompt to install. Enter component names separated by spaces. Review the paths and type `y` at `Proceed? [y/N]` to confirm. Pressing Enter at that prompt cancels the operation.
 
-| Arguments after the launcher | Result |
+## Commands
+
+Try this in the apps bundle. The last line only previews removal.
+
+```powershell
+.\Setup.cmd list
+.\Setup.cmd install zed vesktop --dry-run
+.\Setup.cmd install zed vesktop
+.\Setup.cmd status zed vesktop
+.\Setup.cmd uninstall zed vesktop --dry-run
+```
+
+| Arguments | Effect |
 | --- | --- |
-| `list` | Available components and destinations |
-| `status` | Installed, modified and unmanaged targets for this catalog |
-| `install zed vesktop --dry-run` | Preview without writing configuration or backups |
-| `install zed vesktop` | Confirm a plan and install the two themes |
-| `update zed` | Apply an updated bundle to owned files only |
-| `uninstall zed` | Restore the pre-install file or remove the file created by setup |
-| `recover` | Roll back an interrupted file transaction |
-| `--version` | Build revision |
+| `list` | Show available components and each first destination |
+| `status` | Inspect all files in this bundle or just the named components |
+| `install zed` | Copy the file and record its original state |
+| `update zed` | Refresh managed files only, using the current bundle |
+| `uninstall zed` | Restore the previous file or remove the file created by setup |
+| `recover` | Roll back an interrupted transaction using its journal |
+| `--version`, `--help` | Print the build revision or help |
 
-Use `--yes` for unattended confirmation after reviewing the plan. **Only** `install --replace` may adopt a different unmanaged file. It saves the original locally. Identical unmanaged files stay unowned. Changed managed files block the transaction, even with `--replace`. Save your edits elsewhere and restore the previously installed version before retrying. Keep the same home and configuration roots across runs. Only regular files inside the user home are supported. Linked paths require manual setup.
+Use `--dry-run` with install, update or uninstall to preview changes. From source the launcher may build a binary under bin. Use `--yes` to skip confirmation. The command `install zed --replace` backs up an unmanaged file before replacing it. It still refuses to overwrite subsequent edits.
 
-The application wizard copies standalone files. For packages and profile-specific settings, look in `~/Solstice/Imports` or `%USERPROFILE%\Moonstice\Imports` and follow the printed instructions. Uninstall removes managed copies. Revert any imports, enabled themes or manual edits inside the app separately.
+## File locations
 
-## Desktop boundaries
+In this table `Imports` means `%USERPROFILE%\Moonstice\Imports`. Import those files manually. Uninstall removes managed copies. Changes made inside the app remain in effect until you undo them there.
 
-- **Linux** — run `sh setup.sh install desktop --dry-run` and then repeat without the preview flag. The desktop is a separate transaction using the existing Python manager, pinned end4-pC checkout and ii configuration. Use `update desktop` or `uninstall desktop` with that same launcher. Original shell entry points still work. Desktop state stays in `~/.local/state/solstice`.
-- **Windows** — choose `yasb`, `terminal`, `starship` or `hotkeys`. Terminal stages an appearance fragment. The wizard installs the Starship preset at its default path and copies whkd files without starting a listener. Windhawk, Windows preferences, font installation, imports and PowerShell initialization remain manual. Use one installation method per component.
+| Component | Destination |
+| --- | --- |
+| `zed` | `%APPDATA%\Zed\themes\moonstice.json` |
+| `vesktop` | `%APPDATA%\vesktop\themes\Moonstice.theme.css` |
+| `nvim` | `%LOCALAPPDATA%\nvim\colors\moonstice.lua` |
+| `vscode`, `thunderbird`, `telegram` | `Imports\Moonstice.vsix`, `Imports\Moonstice.xpi`, `Imports\Moonstice.tdesktop-theme` |
+| `zen`, `obsidian` | `Imports\zen\Moonstice.css`, `Imports\obsidian\Moonstice.css` |
+| `yasb` | `%USERPROFILE%\.config\yasb\` (config.yaml, styles.css, battery-status.ps1) |
+| `terminal` | `Imports\terminal\appearance.json` |
+| `starship` | `%USERPROFILE%\.config\starship.toml` |
+| `hotkeys` | `%USERPROFILE%\.config\moonstice-hotkeys\` (whkdrc, window-action.ps1) |
 
-## Recovery
+The first five rows belong to the apps bundle and the rest to the desktop. Use manual installation for redirected folders outside the user home or a custom STARSHIP_CONFIG path. Setup inserts the local battery script path into YASB configuration. Choose either Setup or the separate YASB Install.ps1 for that component.
 
-The Go installer keeps its ledger and original contents under `~/.local/state/solstice-setup` or `%LOCALAPPDATA%\Moonstice\Setup`. Keep that directory private. Before replacing files it records the transaction in `pending.json`. A write failure triggers rollback. After a crash, confirm every installer process has stopped before removing an empty stale `lock` directory. Run `recover` if a journal remains. Recovery refuses to overwrite subsequent edits. Preserve the journal and edited files before any manual repair. A transaction is limited to 32 MiB of serialized state. Empty directories can remain after removal.
+## Status and recovery
 
-## Distribution and development
+- `available` means the file can be created. `installed` means its content matches the recorded version.
+- `unmanaged` means an existing file belongs to the user. Setup leaves identical unmanaged files in place during installation and removal.
+- `modified` means a managed file changed or went missing. Save your changes elsewhere and restore the installed version before retrying.
+- `blocked` means a path is inaccessible. Check permissions and symbolic links. Use manual installation for linked Vesktop profiles.
 
-Download the appropriate ZIP and verify it against the release's SHA256SUMS. The optional download scripts select the latest public GitHub release, require an asset SHA-256 digest and check it before extraction. This trusts the GitHub repository and release metadata. There is no independent signing key. The scripts print the temporary folder and leave it available for inspection. Remove it when finished. Use a fresh release for updates.
+Keep `%LOCALAPPDATA%\Moonstice\Setup` until all components have been removed. The ledger in `files.json` contains originals of replaced files. Setup writes `pending.json` before applying changes and tries to roll back on failure. The journal is limited to 32 MiB. Empty directories can remain after rollback.
 
-For a source checkout, install Go 1.25 or later. Run `go test ./...` and `go vet ./...` inside `installer`. Build a local binary in the repository's `bin` folder, or use the shell or PowerShell launcher. Delete stale development binaries before rebuilding. To package a clean commit, run `python3 installer/build.py` from the root with Git and Go on PATH. The build reads Git objects, excludes live profiles and produces both ZIPs and SHA256SUMS in `dist/`. The Windows reference wallpaper and screenshots are excluded pending provenance review.
+1. After a crash, confirm every installer process has stopped. Make a private copy of the state directory and any local edits.
+2. If a stale empty `lock` directory remains, remove only that directory. If `pending.json` exists, run `.\Setup.cmd recover` from the same bundle.
+3. Run `.\Setup.cmd status`. On conflict, preserve the journal and compare files manually. Keep backups private.
 
-The two checkouts carry matching Go sources and build scripts for independent offline builds. Make shared changes in Solstice first, mirror the files into Moonstice and run both suites before release.
+## Updating from GitHub
+
+Once a public release exists, run `.\installer\Get-Moonstice.ps1 apps update zed --dry-run` from a checkout. The script downloads the apps ZIP to a temporary directory, verifies its SHA-256 against GitHub metadata and previews the Zed update. Use `desktop` as the first argument for a desktop archive. If the download fails, use a local archive. See [release verification](../ops/security-and-releases.md).

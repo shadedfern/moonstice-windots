@@ -39,6 +39,8 @@ def include(path, part):
         return False
     if path in {"AGENTS.md", "CLAUDE.md", "Makefile", "CONTRIBUTING.md"}:
         return False
+    if path.startswith("ops/"):
+        return path.startswith("ops/security-and-releases.")
     if path.startswith("apps/vesktop/profile/"):
         raise ValueError("private profile found in Git")
     if path.startswith("apps/"):
@@ -76,6 +78,11 @@ def guide_links(bundle, revision, windows):
 
     for doc in (
         "docs/guide.md",
+        "DESKTOP.md",
+        "DESKTOP.ru.md",
+        "installer/README.ru.md",
+        "ops/security-and-releases.md",
+        "ops/security-and-releases.ru.md",
         "README.md",
         "README.ru.md",
         "CREDITS.md",
@@ -127,7 +134,8 @@ def build():
             target = DIST / f"{name}-{part}.zip"
             bundle = {p: b for p, b in files.items() if include(p, part)}
             bundle.update(bins)
-            bundle["installer/README.md"] = files["installer/README.md"]
+            for guide in ("installer/README.md", "installer/README.ru.md"):
+                bundle[guide] = files[guide]
             bundle["REVISION"] = (revision + "\n").encode()
             guide_links(bundle, revision, windows)
             with ZipFile(target, "w") as archive:
