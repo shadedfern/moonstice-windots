@@ -47,7 +47,7 @@ func components(platform, config, local string) catalog {
 		add("vscode", "Merge settings and review extension recommendations.",
 			asset{"apps/vscode/settings.json", imports + "vscode/settings.json"},
 			asset{"apps/vscode/extensions.json", imports + "vscode/extensions.json"})
-		add("vesktop", "Enable Nevroz in Vencord Themes.", asset{"apps/vesktop/nevroz.theme.css", config + "/vesktop/themes/nevroz.theme.css"})
+		add("vesktop", "Enable Solstice in Vencord Themes.", asset{"apps/vesktop/Solstice.theme.css", config + "/vesktop/themes/Solstice.theme.css"})
 		add("obsidian", "Copy into your vault's snippets folder and enable Solstice.", asset{"apps/obsidian/vault/.obsidian/snippets/Solstice.css", imports + "obsidian/Solstice.css"})
 		add("zen", "Merge these styles in your chosen Zen profile.",
 			asset{"apps/zen/chrome/userChrome.css", imports + "zen/userChrome.css"},
