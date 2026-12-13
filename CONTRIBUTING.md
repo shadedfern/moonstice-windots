@@ -2,7 +2,7 @@
 
 ## Working with coding agents
 
-In Codex, open the repository and invoke `$moonstice-contributor` for component-specific guidance. In other agents, start with [AGENTS.md](AGENTS.md). Use the same review and verification standards for agent-assisted changes.
+Start with [AGENTS.md](AGENTS.md) for component ownership, review standards and verification commands.
 
 ## Issues
 

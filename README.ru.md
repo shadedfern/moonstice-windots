@@ -1,6 +1,6 @@
 # Moonstice для Windows 11
 
-[EN](README.md) · [Снимки экрана](README.md#screenshots) · [Темы приложений](apps/README.ru.md) · [Откат](#откат) · [Источники](CREDITS.md) · [Solstice для Hyprland](https://github.com/shadedfern/solstice-dots)
+[EN](README.md) · [Снимки экрана](README.md#screenshots) · [Темы приложений](apps/README.ru.md) · [Откат](#откат) · [Источники](CREDITS.md) · [Think](https://github.com/shadedfern/limine-think) · [Solstice для Hyprland](https://github.com/shadedfern/solstice-dots)
 
 Moonstice объединяет верхнюю панель YASB, плавающую панель задач, тёмный Проводник и полупрозрачный терминал. Восемь тем приложений используют ту же палитру Lunar Graphite с серебристыми акцентами.
 
@@ -9,6 +9,24 @@ Moonstice объединяет верхнюю панель YASB, плавающ�
 Я собрал Moonstice для своего ноутбука. На другом оборудовании, при другом масштабе экрана, сборке Windows или версии модов результат может отличаться. Буду рад исправлениям, адаптациям и предложениям по документации. Открывайте issues и pull requests по [правилам проекта](CONTRIBUTING.md).
 
 На снимках показана Windows 11 26H2 с YASB 2.0.9, Windhawk 1.7.3, Windows Terminal 1.24 и Starship 1.27. Сборка и параметры системы указаны в [preferences.json](windows/preferences.json), версии и состояние модов — в [mods.json](windhawk/mods.json). Новые темы приложений ещё предстоит проверить визуально в Windows 11.
+
+## Быстрый старт
+
+Выберите в [релизах](https://github.com/shadedfern/moonstice-windots/releases) **moonstice-apps.zip** для приложений или **moonstice-desktop.zip** для рабочего стола. Сверьте SHA-256 с `SHA256SUMS`, распакуйте архив полностью и запустите `.\Setup.cmd` без прав администратора. Поддерживаются x64 и ARM64.
+
+Для проверки без установки выполните в каталоге приложений
+
+```powershell
+.\Setup.cmd install zed vesktop --dry-run
+```
+
+Уберите `--dry-run` для применения. Для обновления скачайте свежий архив и используйте `update` с теми же именами компонентов. Для отката используйте `uninstall`. Мастер сохраняет исходные файлы и останавливается при локальных изменениях. Настройки, импортированные вручную, возвращайте в приложении.
+
+Мастер устанавливает YASB, файлы whkd и пресет Starship по выбору. Для Terminal он готовит фрагмент настроек. Windhawk и системные параметры применяются вручную.
+
+Из клона с Go 1.25+ можно запустить тот же мастер. После публикации релиза команда `.\installer\Get-Moonstice.ps1 apps` загрузит архив приложений с проверкой SHA-256. Замените `apps` на `desktop` для рабочего стола.
+
+[Все команды и восстановление](installer/README.md) · [Приложения](apps/README.ru.md)
 
 ## Установка
 

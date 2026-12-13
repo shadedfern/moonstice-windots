@@ -1,12 +1,30 @@
 # Moonstice for Windows 11
 
-[Русский](README.ru.md) · [Screenshots](#screenshots) · [Desktop setup](#installation) · [App themes](apps/README.md) · [Restore](#restore-previous-settings) · [Credits](CREDITS.md) · [Solstice for Hyprland](https://github.com/shadedfern/solstice-dots)
+[Русский](README.ru.md) · [Screenshots](#screenshots) · [Desktop setup](#installation) · [App themes](apps/README.md) · [Restore](#restore-previous-settings) · [Credits](CREDITS.md) · [Think](https://github.com/shadedfern/limine-think) · [Solstice for Hyprland](https://github.com/shadedfern/solstice-dots)
 
 Moonstice brings **Lunar Graphite** to Windows 11. The desktop pairs a YASB status bar with a floating taskbar, dark Explorer windows and an acrylic terminal. Eight optional app themes share the same graphite surfaces and silver accents.
 
 I built Moonstice for my own laptop. These dotfiles reflect my daily setup, and I cannot guarantee that they will behave the same on other hardware, display scales, Windows builds, or mod versions. The repository is open to contributions. Fixes, ports to other setups, documentation improvements, and new ideas are welcome. Feel free to open an issue or submit a pull request.
 
 The reference setup uses Windows 11 26H2, YASB 2.0.9, Windhawk 1.7.3, Windows Terminal 1.24, and Starship 1.27. See [Windows preferences](windows/preferences.json) for the build and appearance settings, and [the Windhawk manifest](windhawk/mods.json) for mod versions and enabled states.
+
+## Quick start
+
+Choose **moonstice-apps.zip** or **moonstice-desktop.zip** from [Releases](https://github.com/shadedfern/moonstice-windots/releases). Compare its SHA-256 with `SHA256SUMS`, extract the whole archive and run `.\Setup.cmd` as a regular user. Each archive supports x64 and ARM64.
+
+Preview two themes from the apps bundle before writing any files.
+
+```powershell
+.\Setup.cmd install zed vesktop --dry-run
+```
+
+Remove `--dry-run` to apply. Run `update` from a fresh bundle or `uninstall` with the same component names. Setup keeps original files and stops on local edits. Undo manual imports inside each app.
+
+Choose YASB, whkd files or the Starship preset independently. Setup stages a Terminal fragment. Windhawk and system preferences stay manual.
+
+From a clone, run the same launcher with Go 1.25+ installed. Once a release is available, `.\installer\Get-Moonstice.ps1 apps` downloads and verifies the apps bundle. Substitute `desktop` for `apps` to get the desktop bundle.
+
+[Commands and recovery](installer/README.md) · [Application guides](apps/README.md)
 
 ## Screenshots
 
