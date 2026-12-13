@@ -4,6 +4,16 @@
 
 A YASB status bar, floating taskbar and acrylic terminal for Windows 11. Eight optional app themes share the Lunar Graphite palette.
 
+**One-command setup** · PowerShell 5.1 or 7. Once the first release is public, run this in a terminal as your regular user.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1)))
+```
+
+Choose `apps` or `desktop`. The [bootstrap script](installer/Get-Moonstice.ps1) downloads a temporary ZIP, checks SHA-256 and starts the wizard. Confirm the plan to apply changes. See [manual verification](ops/security-and-releases.md).
+
+**From a ZIP or checkout**
+
 Extract **moonstice-apps.zip** from [Releases](https://github.com/shadedfern/moonstice-windots/releases) and open PowerShell in the extracted folder. From a checkout with Go 1.25+, substitute `.\Setup.ps1` for `.\Setup.cmd` throughout. Preview the destinations for Zed and Vesktop.
 
 ```powershell

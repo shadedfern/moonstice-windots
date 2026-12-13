@@ -2,6 +2,18 @@
 
 [Русский](README.ru.md) · [Moonstice](../README.md) · [Apps](../apps/README.md) · [Desktop](../DESKTOP.md) · [Maintenance](../ops/README.md)
 
+## From a terminal without cloning
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1)))
+```
+
+The command executes the script from main. Review it first. It requires a public release with a SHA-256 digest for the selected ZIP. Enter selects apps. The script prints the temporary directory. Remove it when finished. To list apps without prompting, run the following command.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1))) apps list
+```
+
 ## Launch
 
 Open PowerShell in the extracted ZIP and run `.\Setup.cmd`, or double-click it to open the wizard. In a source checkout use `.\Setup.ps1` with Go 1.25+. If your PowerShell policy blocks scripts, use the packaged Setup.cmd.

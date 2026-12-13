@@ -18,7 +18,12 @@ Start from main and check Git status. For a new component, add its portable file
 
 ## 3. Verification
 
-[Setup](../.github/workflows/setup.yml) runs Go tests and vet on Linux and Windows for pushes and pull requests. A green run covers the Go suite. It does not publish archives or test live applications.
+[GitHub Actions](../.github/workflows/setup.yml) checks pull requests, pushes to main, manual runs and a weekly schedule. Use a Conventional Commits title for pull requests.
+
+1. Go tests and vet run on Linux and Windows. Linux also runs the race detector and an advisory govulncheck scan.
+2. Build checks presets, packages x64 and ARM64, and verifies revisions and checksums. The `bundles` artifact is retained for 14 days.
+3. The [installer test](../.github/scripts/smoke.py) runs the shipped binary on its target OS in a temporary home. It checks cancellation, conflicts, removal and simulated downloads with matching and incorrect digests.
+4. After a push or manual run on main, the draft job uses the same files to generate provenance and [stage a release](security-and-releases.md). Maintainers review the UI and publish manually.
 
 Run the following from the root with Git, Go 1.25+ and Python 3.10+. The last command requires a clean commit. Keep a record of skipped checks.
 

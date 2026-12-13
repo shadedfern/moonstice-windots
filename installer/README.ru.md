@@ -2,6 +2,18 @@
 
 [EN](README.md) · [Moonstice](../README.ru.md) · [Приложения](../apps/README.ru.md) · [Рабочий стол](../DESKTOP.ru.md) · [Сопровождение](../ops/README.ru.md)
 
+## Из терминала без клонирования
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1)))
+```
+
+Команда выполняет скрипт из ветки main. Проверьте его перед запуском. Требуется опубликованный релиз с SHA-256 выбранного архива. Enter выбирает приложения. Загрузчик печатает путь к временной папке. Удалите её после проверки установки. Для просмотра списка без диалога выполните команду ниже.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1))) apps list
+```
+
 ## Запуск
 
 Откройте PowerShell в распакованном архиве и запустите `.\Setup.cmd`. Двойной щелчок по файлу тоже открывает мастер. В клоне без готовых бинарников используйте `.\Setup.ps1` с Go 1.25+. Если политика PowerShell запрещает запуск скриптов, выберите готовый архив и Setup.cmd.

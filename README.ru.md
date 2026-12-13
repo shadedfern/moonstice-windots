@@ -4,6 +4,16 @@
 
 Панель YASB, плавающая панель задач и терминал с акриловым фоном для Windows 11. Восемь приложений используют ту же палитру Lunar Graphite.
 
+**Запуск одной командой** · PowerShell 5.1 или 7. После публикации первого релиза запустите в терминале от обычного пользователя.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/shadedfern/moonstice-windots/main/installer/Get-Moonstice.ps1)))
+```
+
+Выберите `apps` или `desktop`. [Загрузчик](installer/Get-Moonstice.ps1) скачает ZIP во временный каталог, проверит SHA-256 и запустит мастер. Установка начнётся после подтверждения плана. Для ручной проверки используйте [инструкцию](ops/security-and-releases.ru.md).
+
+**Из архива или клона**
+
 Распакуйте **moonstice-apps.zip** со страницы [релизов](https://github.com/shadedfern/moonstice-windots/releases) и откройте PowerShell в распакованной папке. В клоне с Go 1.25+ замените `.\Setup.cmd` на `.\Setup.ps1` во всех примерах. Проверьте, куда попадут темы Zed и Vesktop.
 
 ```powershell
