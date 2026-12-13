@@ -1,6 +1,6 @@
 # Lunar Graphite for Windows 11
 
-[Moonstice desktop](../DESKTOP.md) · [Русский](README.ru.md) · [Setup](../installer/README.md) · [Sources and licenses](../CREDITS.md#application-themes)
+[Moonstice](../README.md) · [Русский](README.ru.md) · [Setup](../installer/README.md) · [Sources and licenses](../CREDITS.md#application-themes)
 
 If you used Setup, skip any file copies it already completed. Look for staged packages and snippets under `%USERPROFILE%\Moonstice\Imports`.
 

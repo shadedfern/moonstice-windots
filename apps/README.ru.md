@@ -1,6 +1,6 @@
 # Lunar Graphite для Windows 11
 
-[Рабочий стол Moonstice](../DESKTOP.ru.md) · [EN](README.md) · [Установщик](../installer/README.ru.md) · [Источники и лицензии](../CREDITS.md#application-themes)
+[Moonstice](../README.ru.md) · [EN](README.md) · [Установщик](../installer/README.ru.md) · [Источники и лицензии](../CREDITS.md#application-themes)
 
 Если вы уже запускали мастер, пропустите выполненное им копирование. Подготовленные для импорта пакеты и стили находятся в `%USERPROFILE%\Moonstice\Imports`.
 
