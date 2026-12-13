@@ -148,3 +148,38 @@ func TestCatalogs(t *testing.T) {
 		})
 	}
 }
+
+func TestUnownedIdenticalAndEmpty(t *testing.T) {
+	a := sandbox(t)
+	put(t, a.home, "config/theme", "new")
+	execute(t, a, "install sample --yes", true)
+	execute(t, a, "uninstall sample --yes", true)
+	expect(t, a.home, "config/theme", "new")
+	put(t, a.home, "config/theme", "")
+	execute(t, a, "install sample --replace --yes", true)
+	execute(t, a, "uninstall sample --yes", true)
+	expect(t, a.home, "config/theme", "")
+}
+
+func TestRefuseDamagedState(t *testing.T) {
+	a := sandbox(t)
+	put(t, a.home, a.manifest(), "null")
+	execute(t, a, "install sample --yes", false)
+	if _, e := a.home.Stat("config/theme"); !os.IsNotExist(e) {
+		t.Fatal("invalid state allowed a write")
+	}
+}
+
+func TestInterruptedRecoveryProtectsEdits(t *testing.T) {
+	a := sandbox(t)
+	changes, e := a.plan("install", a.items, false)
+	if e != nil {
+		t.Fatal(e)
+	}
+	b, _ := json.Marshal(changes)
+	put(t, a.home, a.journal(), string(b))
+	put(t, a.home, "config/theme", "subsequent edit")
+	execute(t, a, "recover --yes", false)
+	expect(t, a.home, "config/theme", "subsequent edit")
+	expect(t, a.home, a.journal(), string(b))
+}

@@ -49,6 +49,10 @@ func (a setup) plan(command string, selection []component, replace bool) ([]chan
 			}
 			seen[path] = true
 			current, err := read(a.home, path)
+			if err != nil && command == "status" {
+				fmt.Printf("%-14s blocked     %s\n", item.name, err)
+				continue
+			}
 			if err != nil {
 				return nil, err
 			}

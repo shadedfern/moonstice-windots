@@ -74,7 +74,13 @@ def guide_links(bundle, revision, windows):
             return match[0]
         return "](" + base + dest + ")"
 
-    for doc in ("README.md", "README.ru.md", "CREDITS.md", "installer/README.md"):
+    for doc in (
+        "docs/guide.md",
+        "README.md",
+        "README.ru.md",
+        "CREDITS.md",
+        "installer/README.md",
+    ):
         if doc in bundle:
             bundle[doc] = re.sub(r"\]\(([^)]+)\)", link, bundle[doc].decode()).encode()
 
