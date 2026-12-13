@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.xpi binary
+Moonstice.tdesktop-theme binary
+*.vsix binary
+*.png binary

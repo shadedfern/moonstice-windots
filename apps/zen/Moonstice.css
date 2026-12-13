@@ -1,0 +1,36 @@
+/* Lunar Graphite for Zen. Leave private windows and website colors alone. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+    :root:not([privatebrowsingmode]) {
+        --zen-primary-color: #B9C1D8 !important;
+        --zen-main-browser-background: #1A1C22 !important;
+        --zen-main-browser-background-toolbar: #1A1C22 !important;
+        --zen-compact-mode-toolbar-background: #252831 !important;
+        --zen-compact-mode-toolbar-acrylic-background: #252831F5 !important;
+        --toolbar-color: #D5D8E2 !important;
+        --toolbar-field-color: #D5D8E2 !important;
+        --toolbar-field-background-color: #111216 !important;
+        --toolbar-field-focus-background-color: #252831 !important;
+        --toolbar-field-focus-color: #EAECF2 !important;
+        --toolbarbutton-hover-background: #B9C1D81C !important;
+        --tab-selected-bgcolor: #393D48 !important;
+        --tab-selected-textcolor: #EAECF2 !important;
+        --tab-border-radius: 8px !important;
+        --focus-outline-color: #B9C1D8 !important;
+        font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+    }
+    :root:not([privatebrowsingmode]) :is(menupopup, panel) {
+        --panel-background: #252831 !important;
+        --panel-color: #D5D8E2 !important;
+        --panel-border-color: #363943 !important;
+        --panel-border-radius: 8px !important;
+    }
+    :root:not([privatebrowsingmode]) .tabbrowser-tab[selected] .tab-background {
+        background-color: #393D48 !important;
+        box-shadow: inset 3px 0 #B9C1D8 !important;
+    }
+    :root:not([privatebrowsingmode]) #urlbar[breakout-extend] #urlbar-background {
+        background-color: #252831 !important;
+        border: 1px solid #959DB8 !important;
+        border-radius: 8px !important;
+    }
+}

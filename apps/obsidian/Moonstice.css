@@ -1,0 +1,44 @@
+/* Lunar Graphite for the default dark theme */
+body.theme-dark {
+    --background-primary: #1A1C22;
+    --background-primary-alt: #111216;
+    --background-secondary: #111216;
+    --background-secondary-alt: #252831;
+    --background-modifier-border: #363943;
+    --background-modifier-hover: #B9C1D81A;
+    --background-modifier-active-hover: #393D48;
+    --text-normal: #D5D8E2;
+    --text-muted: #B9C1D8;
+    --text-faint: #A0A5B3;
+    --text-on-accent: #111216;
+    --text-selection: #959DB84D;
+    --text-highlight-bg: #D6C3A035;
+    --interactive-accent: #B9C1D8;
+    --interactive-accent-hover: #D5D8E2;
+    --text-accent: #B9C1D8;
+    --text-accent-hover: #EAECF2;
+    --link-color: #AAC5CB;
+    --link-external-color: #C2B5D2;
+    --nav-item-background-active: #393D48;
+    --nav-item-color-active: #EAECF2;
+    --h1-color: #EAECF2;
+    --h2-color: #B9C1D8;
+    --h3-color: #C2B5D2;
+    --blockquote-border-color: #959DB8;
+    --code-background: #252831;
+    --code-normal: #D5D8E2;
+    --code-keyword: #C2B5D2;
+    --code-string: #A9C2AF;
+    --code-value: #D6C3A0;
+    --code-comment: #A0A5B3;
+    --tag-background: #B9C1D81A;
+    --tag-color: #B9C1D8;
+    --checkbox-color: #A9C2AF;
+    --checkbox-marker-color: #111216;
+    --font-interface-theme: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    --font-monospace-theme: "JetBrainsMono Nerd Font", "Cascadia Mono", Consolas, monospace;
+}
+
+body.theme-dark .workspace-tab-header.is-active {
+    box-shadow: inset 0 2px #B9C1D8;
+}

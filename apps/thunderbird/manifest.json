@@ -1,0 +1,58 @@
+{
+  "manifest_version": 2,
+  "name": "Lunar Graphite",
+  "description": "Moonstice for Thunderbird. Graphite folders, silver tabs and amber highlights.",
+  "version": "1.0.0",
+  "author": "shadedfern",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "moonstice-thunderbird@shadedfern"
+    }
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#111216",
+      "frame_inactive": "#1A1C22",
+      "tab_background_text": "#B9C1D8",
+      "tab_background_separator": "#30343D",
+      "tab_selected": "#30343D",
+      "tab_text": "#EAECF2",
+      "tab_line": "#B9C1D8",
+      "tab_loading": "#D6C3A0",
+      "toolbar": "#1A1C22",
+      "toolbar_text": "#EAECF2",
+      "toolbar_top_separator": "#1A1C22",
+      "toolbar_bottom_separator": "#363943",
+      "toolbar_vertical_separator": "#393D48",
+      "icons": "#B9C1D8",
+      "icons_attention": "#D6C3A0",
+      "button_background_hover": "#333642",
+      "button_background_active": "#393D48",
+      "toolbar_field": "#111216",
+      "toolbar_field_text": "#D5D8E2",
+      "toolbar_field_border": "#434754",
+      "toolbar_field_separator": "#434754",
+      "toolbar_field_focus": "#252831",
+      "toolbar_field_text_focus": "#EAECF2",
+      "toolbar_field_border_focus": "#B9C1D8",
+      "toolbar_field_highlight": "#4B526A",
+      "toolbar_field_highlight_text": "#FCFDFF",
+      "sidebar": "#1A1C22",
+      "sidebar_text": "#D5D8E2",
+      "sidebar_border": "#363943",
+      "sidebar_highlight": "#393D48",
+      "sidebar_highlight_text": "#FCFDFF",
+      "sidebar_highlight_border": "#959DB8",
+      "popup": "#252831",
+      "popup_text": "#EAECF2",
+      "popup_border": "#474B57",
+      "popup_highlight": "#393D48",
+      "popup_highlight_text": "#FCFDFF",
+      "ntp_background": "#1A1C22",
+      "ntp_text": "#EAECF2"
+    }
+  }
+}

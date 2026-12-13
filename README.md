@@ -1,7 +1,8 @@
-# Moonstice. Windows 11 Dotfiles
+# Moonstice for Windows 11
 
-Lunar Graphite rice for Windows 11
+[Русский](README.ru.md) · [Screenshots](#screenshots) · [Desktop setup](#installation) · [App themes](apps/README.md) · [Restore](#restore-previous-settings) · [Credits](CREDITS.md) · [Solstice for Hyprland](https://github.com/shadedfern/solstice-dots)
 
+Moonstice brings **Lunar Graphite** to Windows 11. The desktop pairs a YASB status bar with a floating taskbar, dark Explorer windows and an acrylic terminal. Eight optional app themes share the same graphite surfaces and silver accents.
 
 I built Moonstice for my own laptop. These dotfiles reflect my daily setup, and I cannot guarantee that they will behave the same on other hardware, display scales, Windows builds, or mod versions. The repository is open to contributions. Fixes, ports to other setups, documentation improvements, and new ideas are welcome. Feel free to open an issue or submit a pull request.
 
@@ -26,11 +27,37 @@ The reference setup uses Windows 11 26H2, YASB 2.0.9, Windhawk 1.7.3, Windows Te
 
 ## Installation
 
-The components can be installed independently. Use the reference versions above to reproduce the screenshots as closely as possible.
+Download and extract the repository ZIP or clone it with Git. Open PowerShell in the repository root. Start with one component and back up the files you plan to change. The YASB installer only manages the bar.
+
+| Component | What it changes |
+| --- | --- |
+| [Windows and wallpaper](#wallpaper) | Dark mode, transparency and Moonlight background |
+| [YASB](#yasb) | Status bar, battery indicator and Control Center |
+| [Windhawk](#windhawk-and-file-explorer) | Taskbar, Start, notifications and Explorer |
+| [Windows Terminal](#windows-terminal) | Palette, PowerShell profiles, [Starship](#starship-prompt) and [Winfetch](#optional-winfetch) |
+| [Keyboard shortcuts](#optional-keyboard-shortcuts) | Four optional whkd bindings |
+| [Application themes](#application-themes) | Individual styles and ready-to-use packages |
+
+### Application themes
+
+[Installation and rollback](apps/README.md) · [Инструкции на русском](apps/README.ru.md)
+
+| App | Theme |
+| --- | --- |
+| [Vesktop](apps/README.md#vesktop) | [Local Vencord theme](apps/vesktop/Moonstice.theme.css) |
+| [Telegram Desktop](apps/README.md#telegram-desktop) | [Chat theme and background](apps/telegram/Moonstice.tdesktop-theme) |
+| [Thunderbird](apps/README.md#thunderbird) | [Static theme](apps/thunderbird/Moonstice.xpi) |
+| [Obsidian](apps/README.md#obsidian) | [Vault CSS snippet](apps/obsidian/Moonstice.css) |
+| [Zen](apps/README.md#zen) | [Browser chrome](apps/zen/Moonstice.css) |
+| [Zed](apps/README.md#zed) | [Editor theme](apps/zed/moonstice.json) |
+| [VS Code](apps/README.md#vs-code) | [Color theme extension](apps/Moonstice.vsix) |
+| [Neovim](apps/README.md#neovim) | [Lua color scheme](apps/nvim/colors/moonstice.lua) |
+
+The desktop screenshots document the reference setup. The new app themes still need a visual check on Windows 11.
 
 ### YASB
 
-Install [YASB](https://github.com/amnweb/yasb/releases), [JetBrainsMono Nerd Font Propo](https://www.nerdfonts.com/font-downloads), and keep Windows’ Segoe Fluent Icons font available. Open PowerShell in the extracted repository directory and run:
+Install [YASB](https://github.com/amnweb/yasb/releases), [JetBrainsMono Nerd Font Propo](https://www.nerdfonts.com/font-downloads), and keep Windows’ Segoe Fluent Icons font available. Open PowerShell in the extracted repository directory and run the installer.
 
 ```powershell
 .\yasb\Install.ps1
@@ -41,7 +68,7 @@ The installer sets up YASB. It backs up existing files, copies the configuration
 ### Windhawk and File Explorer
 
 1. Install [Windhawk](https://windhawk.net/). Use [mods.json](windhawk/mods.json) to find the mod IDs and set their enabled states. You can apply one mod at a time.
-2. In each mod, open **Advanced → Mod settings**. Use **Load** to back up your current settings. Copy the full contents of the matching file from `windhawk/`, including the braces, into that field and save. **Settings → Textual mode** uses YAML. The JSON files here belong in **Advanced → Mod settings**. To copy a preset directly to your clipboard, run this from the repository root:
+2. In each mod, open **Advanced → Mod settings**. Use **Load** to back up your current settings. Copy the full contents of the matching file from `windhawk/`, including the braces, into that field and save. **Settings → Textual mode** uses YAML. The JSON files here belong in **Advanced → Mod settings**. To copy a preset directly to your clipboard, run this from the repository root.
 
    ```powershell
    Get-Content -Raw .\windhawk\windows-11-taskbar-styler.json | Set-Clipboard
@@ -100,7 +127,7 @@ Install [whkd](https://github.com/LGUG2Z/whkd) 0.2.10 or later. These bindings r
 | `Win+W` | Open Microsoft Edge |
 | `Win+Enter` | Open a new Windows Terminal window |
 
-Copy [whkdrc](hotkeys/whkdrc) and [window-action.ps1](hotkeys/window-action.ps1) to `%USERPROFILE%\.config\moonstice-hotkeys`. Back up any files already there. In PowerShell, start the listener:
+Copy [whkdrc](hotkeys/whkdrc) and [window-action.ps1](hotkeys/window-action.ps1) to `%USERPROFILE%\.config\moonstice-hotkeys`. Back up any files already there. In PowerShell, start the listener with this command.
 
 ```powershell
 whkd --config (Join-Path $env:USERPROFILE '.config\moonstice-hotkeys\whkdrc')
@@ -110,13 +137,16 @@ If you already use whkd, merge the four bindings into your existing `whkdrc` ins
 
 ## Restore previous settings
 
+- **Applications** — follow the rollback steps for the affected [app](apps/README.md).
+- **Shortcuts** — stop the whkd listener or restore your previous bindings and restart it.
+- **Windows** — restore your previous background, color mode and transparency preferences.
 - **YASB** — copy the original files back from the dated `moonstice-backup-*` directory and reload YASB. If this was a clean setup, exit YASB and remove the three installed files.
 - **Windhawk** — restore the previous settings and enabled state for each affected mod, then open a fresh Explorer window.
-- **Windows Terminal** — restore your original settings file. To revert the prompt, restore the previous Starship config and remove the initializer you added to your PowerShell profile.
+- **Windows Terminal** — restore your original settings file. To revert the prompt, restore the previous Starship and Winfetch configs and remove the initializer you added to your PowerShell profile.
 
 ## Wallpaper
 
-Set the reference [Moonlight.jpg](wallpaper/Moonlight.jpg) in **Settings → Personalization → Background**. The image is included for this local setup. Its original source and redistribution terms are unverified.
+Under **Settings → Personalization → Colors**, choose Dark and turn on Transparency effects. Set the reference [Moonlight.jpg](wallpaper/Moonlight.jpg) in **Settings → Personalization → Background**. The image is included for this local setup. Its original source and redistribution terms are unverified.
 
 ## Contributing
 

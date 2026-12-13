@@ -1,0 +1,28 @@
+{
+  "name": "moonstice",
+  "displayName": "Lunar Graphite",
+  "publisher": "shadedfern",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Lunar Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./moonstice-color-theme.json"
+      }
+    ]
+  },
+  "description": "Moonstice for Windows 11 with silver accents and the Lunar Graphite Terminal palette.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shadedfern/moonstice-windots.git",
+    "directory": "apps/vscode"
+  }
+}

@@ -28,3 +28,7 @@ Read [CONTRIBUTING.md](../../../CONTRIBUTING.md) and the matching installation s
 - **Docs and assets:** Update setup and rollback steps when behavior changes. Keep localized READMEs in sync when both exist in the checkout. Verify local links, and check credits and provenance for new assets. Screen captures for contributions should omit private paths and account details.
 
 Summarize what changed, how it was checked, and which live or visual checks remain open. For a local commit, follow Conventional Commits and the contributor guide. Ask before publishing externally when the user has only requested repository edits.
+
+## Application themes
+
+Keep Windows theme files in `apps/` separate from profiles and plugin settings. Match the ANSI colors in `terminal/appearance.json` and the UI accents in `yasb/styles.css`. Follow [the build instructions](../../../apps/README.md#verification) for packaged changes. Run `py -3 apps/check.py` and update both app guides. Check [credits and licenses](../../../CREDITS.md#application-themes) before reusing a theme. Test the affected app with and without the theme and report the host OS.

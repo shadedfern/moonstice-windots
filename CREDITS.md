@@ -26,3 +26,11 @@ Moonstice combines the Lunar Graphite palette, desktop configuration, and instal
 - [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by JetBrains and the [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) project for the patched font families.
 
 Third-party tools, themes, fonts, and assets retain their upstream terms. Review the wallpaper's provenance before including it or screenshots that show it in a public release.
+
+## Application themes
+
+[shadedfern](https://github.com/shadedfern) adapted the [YASB colors](yasb/styles.css) and [Windows Terminal scheme](terminal/appearance.json) for the application themes. The starting points were [Solstice for Vesktop](https://github.com/shadedfern/solstice-vesktop), [Zen](https://github.com/shadedfern/solstice-zen), [editors](https://github.com/shadedfern/solstice-editors), [Obsidian](https://github.com/shadedfern/solstice-obsidian), [Thunderbird](https://github.com/shadedfern/solstice-thunderbird) and [Telegram](https://github.com/shadedfern/solstice-telegram).
+
+The [Telegram palette](apps/telegram/colors.tdesktop-theme) derives from [Telegram Desktop 7.5.2 Night](https://github.com/telegramdesktop/tdesktop/blob/v7.5.2/Telegram/Resources/night.tdesktop-theme). Its background is a single graphite pixel. The Telegram theme and [Thunderbird adaptation](apps/thunderbird/manifest.json) retain the [GPLv3 license](apps/GPL-3.0.txt) of their source projects. The [repository MIT license](LICENSE) covers the other original Moonstice themes.
+
+Implementation references include [Vencord](https://github.com/Vendicated/Vencord), [Vesktop](https://github.com/Vencord/Vesktop), [Zen profile styles](https://docs.zen-browser.app/guides/live-editing), [Obsidian CSS snippets](https://help.obsidian.md/snippets), [Zed themes](https://zed.dev/docs/themes), [VS Code color themes](https://code.visualstudio.com/api/extension-guides/color-theme), [Neovim](https://neovim.io/) and [Thunderbird](https://www.thunderbird.net/).
